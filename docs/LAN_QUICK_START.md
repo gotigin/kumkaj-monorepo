@@ -6,11 +6,13 @@
 > Applies to Khaynjo (restaurants, TCP 7847 / UDP 7848) and Moklanjo
 > (TCP 7857 / UDP 7858). Labels below are the app's own English wording.
 
-**Any supported device can be the Server or a client:** a Windows 10/11
-computer, a Linux computer, or an Android tablet or phone. Mix them as the
-shop likes — an Android tablet can serve two Windows tills, a Linux
-computer can serve Android phones. (macOS and iOS are not released yet.)
-What differs between them is listed in §5.
+**Any supported device can be the Server or a client:** Windows, Linux,
+Android, macOS, or iOS — a desktop, a laptop, a tablet, or a phone. Mix
+them as the shop likes. A Mac or an iPhone is the same role as the
+others. We do not have a Mac in hand yet, so the on-device check and
+signed Apple packages wait; the Apple code stays in the product
+(`./scripts/package-apple-scaffold.sh`). What differs between platforms
+is listed in §5.
 
 Pick as the Server the device that stays in the shop, stays on all day and
 is plugged in. It prints the kitchen tickets, so it is best next to (or on

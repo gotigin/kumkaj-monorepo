@@ -10,24 +10,24 @@ that OS; it does not invent franchise-only or solo-only builds.
 
 ## Setup
 
-- [ ] Counter (Windows or Linux) **Server Mode** → Settings → Extra tills → **Allow**
-- [ ] Firewall: **Allow other devices to connect** if prompted (Windows rule name **Moklanjo LAN**)
-- [ ] Optional: **Start with this computer** after a power cut
-- [ ] Two+ tablets/phones on the **same SSID** (not guest / client-isolation VLAN)
+- [ ] One supported device in **Server Mode** (Windows, Linux, or Android with the machines we have; a Mac the same way once we have one) → Settings → Extra tills → **Allow**
+- [ ] Firewall: **Allow other devices to connect** if that OS asks (Windows rule name **Moklanjo LAN**)
+- [ ] Optional: **Start with this computer** after a power cut (Windows and Linux)
+- [ ] Two or more other supported devices on the **same SSID** (not guest / client-isolation VLAN) — desktop, laptop, tablet, or phone, any mix
 - [ ] Pair each with the six-digit code (or manual Server IP) → Staff PIN → header **Live**
 - [ ] Printers on the Server: Receipt + AWB label routes set
 
 ## Instant books
 
 - [ ] Book / settle / Ops status change on counter → second device shows the same day book / Ops without waiting only for the 20 s safety pull
-- [ ] Kill Wi‑Fi on one Client → **Offline · N waiting** (if queued); restore → **Sending** → **Live**, no money double
+- [ ] Turn off Wi‑Fi on one Client → **Offline · N waiting** (if queued); restore → **Sending** → **Live**, no money double
 - [ ] Rider path (if used): rider mode write → outbox drains to Server over office Wi‑Fi
 
 ## AP / sleep / mixed path
 
 - [ ] Flip AP client isolation briefly: Clients go Offline; off again → Live (or manual IP still works)
-- [ ] Phone sleep 2–5 min → wake → Live within a few seconds
-- [ ] Mixed protocol: old APK vs new Server → **Update the app**, queue kept
+- [ ] Sleep one Client for 2–5 min (lid closed, screen off, or phone sleep) → wake → Live within a few seconds
+- [ ] Mixed protocol: one older build on any supported platform vs the new Server → **Update the app**, queue kept
 - [ ] Lunch-length soak: no Live↔Offline flap on a quiet desk; no UI freeze on sync
 
 ## Pass

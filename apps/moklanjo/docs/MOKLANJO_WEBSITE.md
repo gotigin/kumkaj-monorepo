@@ -179,6 +179,8 @@ claim ids sit in comments above each chapter in `sites/moklanjo/src/ui.rs`.
 - **"Generate & print" dual button on period bills** — listed as a gap.
 - **Statutory e-invoicing, GST filing, e-way bill generation** — never
   (docket e-way fields are print-only).
-- **iOS / macOS** — deferred.
+- **iOS / macOS store listing** — the product includes both. Signed
+  packages and the on-device check wait until a Mac is here to build,
+  sign, and test. Do not claim an App Store download before that.
 - **Carrier or competitor names and logos** — none, in copy or on 3D
   props (`WEBSITES.md` §1 rule 6).

@@ -452,10 +452,12 @@ input fields (vendor patch: `TextFlow::paragraph_align_x`,
 9. **Later, only when pulled.** Kumkaj Cloud (WAN sync, remote
    dashboard, hosted backup), live aggregators, cash drawer/scanner.
 
-Platforms: Windows / Linux / Android build, package and pass the tests
-now, and each can be the Server or a client.
-macOS / iOS stay scaffold-only until a Mac host exists to build,
-sign and test — same product when they land.
+Platforms: Windows, Linux, Android, macOS, and iOS. Each can be the
+Server or a Client. Windows, Linux, and Android build, package, and
+pass the tests on the machines we have. macOS and iOS are the same
+product: we keep writing that code (`./scripts/package-apple-scaffold.sh`).
+Signed Apple packages and the on-device check wait until a Mac is here
+to build, sign, and test.
 
 ## 5b. Layout & interaction law for Khaynjo screens (learned 2026-10-22)
 
@@ -600,14 +602,17 @@ true multi-outlet Cloud or a third-party marketplace.
   (only included dishes; REPRINT slip) → Print bill (D3 turns 🟢) → Customer paid 500 →
   Return to customer shown → Take payment split cash/UPI → table
   frees (cannot free while money is still due) — without the owner ever seeing a courier word.
-- Extra-device acceptance (any client: Android, Windows or Linux) →
-  Client Mode → Find the shop's server → tap Use → Pair now with the
-  six-digit code from that Server (Allow extra tills must have bound
-  the port first) → as Waiter, open a table, Send KOT → it prints at
-  the Server; Take payment is refused for the waiter. See
-  [`LAN_QUICK_START.md`](../../../docs/LAN_QUICK_START.md).
-- Manual UI smoke on real hardware from Phase 3 onward, with the Server
-  and clients on whichever supported devices the shop uses; before a
-  release, at least one Server of each kind (Windows, Linux, Android)
-  with a client of another kind.
+- Extra-device acceptance: the Server and every Client are any supported
+  device — Windows, Linux, Android, macOS, or iOS; desktop, laptop,
+  tablet, or phone, in any mix. Client Mode → Find the shop's server →
+  tap Use → Pair now with the six-digit code from that Server (Allow
+  extra tills must have bound the port first) → as Waiter, open a table,
+  Send KOT → it prints at the Server; Take payment is refused for the
+  waiter. See [`LAN_QUICK_START.md`](../../../docs/LAN_QUICK_START.md).
+- Manual UI smoke on real hardware from Phase 3 onward, on the devices
+  the shop uses. Before a release of the platforms we can run now, each
+  of Windows, Linux, and Android has been the Server once, with a Client
+  of another platform. The same check on macOS and iOS is part of the
+  Apple release, once a Mac is here. Keep writing the Apple code until
+  then.
 - Sell/KOT path stays immediate — operational speed over decoration.

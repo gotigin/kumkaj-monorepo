@@ -233,7 +233,9 @@ enforces it.
 - **Coupons, priced variation matrix** — later.
 - **Hardware specifics** (printer models, "tested with …") — after the
   real-hardware pilot, and then only what was tested.
-- **iOS / macOS** — deferred.
+- **iOS / macOS store listing** — the product includes both. Signed
+  packages and the on-device check wait until a Mac is here to build,
+  sign, and test. Do not claim an App Store download before that.
 - **Competitor names** — none (`WEBSITES.md` §1 rule 6); `/switch`
   describes mechanics, not brands.
 
