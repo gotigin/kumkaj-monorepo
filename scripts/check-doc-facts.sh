@@ -99,13 +99,15 @@ check_schema_doc() {
   local store="$ROOT/apps/khaynjo/src/store.rs"
   local doc="$ROOT/apps/khaynjo/docs/DATA_COMPAT.md"
   local code_v doc_v
-  code_v="$(awk '/^pub const SCHEMA_VERSION: i64 = / {
-      if (match($0, /= ([0-9]+);/, m)) { print m[1]; exit }
-    }' "$store")"
+  code_v="$(sed -n 's/^pub const SCHEMA_VERSION: i64 = \([0-9][0-9]*\);/\1/p' "$store" | head -1)"
   doc_v="$(awk '
     /^## Current schema/ { in_s=1; next }
     in_s && /^\| \*\*[0-9]+\*\*/ {
-      if (match($0, /\*\*([0-9]+)\*\*/, m)) { print m[1]; exit }
+      line=$0
+      sub(/.*\*\*/, "", line)
+      sub(/\*\*.*/, "", line)
+      print line
+      exit
     }
   ' "$doc")"
   if [[ -z "$code_v" || -z "$doc_v" ]]; then
