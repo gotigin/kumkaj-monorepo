@@ -100,16 +100,7 @@ check_schema_doc() {
   local doc="$ROOT/apps/khaynjo/docs/DATA_COMPAT.md"
   local code_v doc_v
   code_v="$(sed -n 's/^pub const SCHEMA_VERSION: i64 = \([0-9][0-9]*\);/\1/p' "$store" | head -1)"
-  doc_v="$(awk '
-    /^## Current schema/ { in_s=1; next }
-    in_s && /^\| \*\*[0-9]+\*\*/ {
-      line=$0
-      sub(/.*\*\*/, "", line)
-      sub(/\*\*.*/, "", line)
-      print line
-      exit
-    }
-  ' "$doc")"
+  doc_v="$(sed -n '/^## Current schema$/,/^## /p' "$doc" | sed -n 's/^| \*\*\([0-9][0-9]*\)\*\*.*/\1/p' | head -1)"
   if [[ -z "$code_v" || -z "$doc_v" ]]; then
     echo "FAIL: could not read SCHEMA_VERSION (code=$code_v doc=$doc_v)" >&2
     return 1
