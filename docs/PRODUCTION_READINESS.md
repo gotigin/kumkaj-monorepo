@@ -100,9 +100,9 @@ Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
 
 | # | Item | Who | Source / note |
 |---|---|---|---|
-| A1 | **Real-hardware LAN pilot**: a counter plus two Android tablets, the lunch-service and tablet acceptance, the realtime checklist (same build everywhere) | Owner | ◇ `PRODUCTION_STATE_FOR_OFFLINE_USAGE.md` § 3 |
-| A2 | **Several shops on Android and Windows**: two shops, open one, switch to the other, remove, wipe, per app. Only desktop was seen | Owner | Tracker § Owner's test round 2 |
-| A3 | **Rebuild `dist/` and install on clean machines** (Windows MSI/MSIX, Android APK/AAB) — nothing in `dist/` was rebuilt this wave; the last clean-machine install is not on record | Owner | ✔ Tracker; ◇ production-state doc |
+| A1 | **Real-hardware LAN pilot**: any mix of supported devices as Server and Clients (Windows, Linux, Android on the machines we have; macOS and iOS when a Mac is here), lunch-service and extra-device acceptance, the realtime checklist (same build everywhere). Before a release of the platforms we can run, each of those has been the Server once with a Client of another platform | Owner | ✔ `PRODUCTION_STATE_FOR_OFFLINE_USAGE.md` § 3; `LAN_QUICK_START.md` |
+| A2 | **Several shops on every supported platform**: two shops, open one, switch to the other, remove, wipe, per app. Run it on Windows, Linux, and Android now; macOS and iOS when a Mac is here. Only a desktop screen was seen so far | Owner | ✔ Tracker § Owner's test round 2 |
+| A3 | **Rebuild `dist/` and install on clean machines** (Windows MSI/MSIX, Linux package, Android APK/AAB) — nothing in `dist/` was rebuilt this wave; the last clean-machine install is not on record | Owner | ✔ Tracker; ◇ production-state doc |
 | A4 | **WACK on a real Windows machine** (`scripts/windows/run-wack.ps1`); only the Linux pre-check passed | Owner | ◇ `APP_MATURITY.md` row 8 |
 | A5 | **Store cert** (`./scripts/product-cert.sh <app> --tier=store`) re-run for all four on the release tree, with a real Android device attached (the last pass skipped Android for some apps) | Owner + Agent | ◇ `MOKLANJO_RELEASE.md` § Cert runs |
 | A6 | **Khaynjo release gate (published app, forever data contract).** Schema went from 1 to 2 since 1.0.10 (`migrate_1_to_2`); open a **real 1.0.10 books file** with the next build, confirm the pre-migrate snapshot and that old sales remain; cut the version, Play release notes, MSIX/AUR | Owner + Agent | ✔ schema; `apps/khaynjo/docs/DATA_COMPAT.md` |
@@ -111,7 +111,7 @@ Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
 | A9 | **A real SIM**: pair a phone, send one SMS, watch it arrive, in each of the four apps. Sent messages stay "submitted" (the gateway does not report delivery) | Owner | Tracker § Owner's test round 1 |
 | A10 | **Cloud client in Moklanjo, Kirano, Tabiyat** with a shop id, per-shop sign-in state and entitlement, after their clouds are ported (3.3) | Decide, then Agent | Tracker decision 9 |
 | A11 | **Clippy** was not run this wave; run `cargo clippy` per app and fix what is real | Agent | ✔ not run |
-| A12 | **Apple (iOS/macOS)**: scaffold only until a Mac and signing exist | Ext | ◇ `DEV.md` § Publish checklist 7 |
+| A12 | **Apple (iOS/macOS)**: stay in the product and keep writing the code (`./scripts/package-apple-scaffold.sh`). Signed packages and the on-device check wait until a Mac is here — lack of that hardware is why the store listing is later, not a reason to leave Apple out | Ext + Agent | ✔ `DEV.md` § Publish checklist 7 |
 | A13 | Deliberately not done: encrypted backups / DB at rest, mDNS / IPv6 / other subnets, hash-chained audit, zero-downtime migration, GSTR/e-invoice, FIFO valuation | — | ◇ `PRODUCTION_STATE_FOR_OFFLINE_USAGE.md` § 4 "Deliberately not done" — a lost USB stick exposes the books; say so to the owner |
 
 ### 3.2 Distribution (stores and signing)
@@ -196,7 +196,7 @@ Five sites, each its own Makepad crate and its own Firebase project.
 | Gate | What must be true | Who does it |
 |---|---|---|
 | **G0 — wave closed** (now) | The wave is on `main`; suites green; this document and the tracker are current | Done |
-| **G1 — owner test round** | A9 (real SIM), A2 (several shops on Android and Windows), A3 (rebuild `dist/`, clean install), tracker test round 3 (dev stack after a database copy) | Owner |
+| **G1 — owner test round** | A9 (real SIM), A2 (several shops on every supported platform we can run), A3 (rebuild `dist/`, clean install), tracker test round 3 (dev stack after a database copy) | Owner |
 | **G2 — decisions** | Section 2.2 answered (at least 1–9, 13, 14, 18); words settled for W2, W6, W7 | Owner |
 | **G3 — Khaynjo ready** | A6 (real 1.0.10 upgrade), A4 (WACK), A5 (cert), W2 closed, C3/C4 decided; then D4 (release on all Khaynjo channels) | Agent + Owner |
 | **G4 — Khaynjo cloud live** | C1, C2, C6, C8, S8; billing flip approved by name | Owner |
@@ -209,7 +209,7 @@ Five sites, each its own Makepad crate and its own Firebase project.
 A product is production ready when every line is true for it:
 
 1. Full suites, lock-guard scan, translation check and store cert pass on the release tree (A5, Q1).
-2. The real-hardware LAN pilot passed and the clean-machine install passed on Windows and Android (A1, A3).
+2. The real-hardware LAN pilot passed and the clean-machine install passed on every supported platform we can run (Windows, Linux, Android now; macOS and iOS when a Mac is here) (A1, A3, A12).
 3. Several shops, Local SMS and the lock-screen sign-in were seen working on a real device with data (A2, A9).
 4. A published app's books open under the new build, forward only (A6 for Khaynjo; the others have no published books yet).
 5. Its store listing, upload key and signing are in place (D1–D3), and its website's download link is live (S3).
