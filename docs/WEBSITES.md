@@ -60,36 +60,29 @@ marketing home + account/shop chrome translate.
 
 ------------------------------------------------------------------------
 
-## Firebase deploy policy (quota / cost — hard rule for **agents**)
+## Firebase deploy policy (quota / cost — hard rule)
 
-**Owner** may deploy normally:
+**Owner** deploys from a **clean `main`** at a real terminal:
 
 ```bash
 ./sites/<site>/scripts/deploy-firebase.sh
+# prompt: type the exact Firebase project id (e.g. khaynjo-2b2a2)
 ```
 
-No extra flag. Running the script yourself is approval.
+The deploy lock refuses the upload when any of these is true:
 
-**AI agents** (Cursor sets `CURSOR_AGENT=1`) must **not** upload Hosting on
-every small change. They:
+- an AI agent env is set (`CURSOR_AGENT`, `CLAUDE_CODE`, `CLAUDECODE`, `GOTIGIN_AI_AGENT`)
+- stdin is not a terminal
+- the typed name is not the exact project id
+- the tree is dirty, or `HEAD` is not `main`
 
-| Step | Required |
-| --- | --- |
-| 1 | Fix + test **locally** (`preview-web.sh` / `run-web.sh` / desktop) until the change is complete |
-| 2 | Wait for **explicit owner approval** for that deploy |
-| 3 | Only then deploy with an approval flag |
+There is **no** `--i-approve-firebase-deploy` bypass. Agents cannot sit at the
+keyboard; they must not invent approval.
 
-```bash
-./sites/<site>/scripts/deploy-firebase.sh --i-approve-firebase-deploy
-# or
-GOTIGIN_APPROVE_FIREBASE_DEPLOY=1 ./sites/<site>/scripts/deploy-firebase.sh
-```
-
-`--dry-run` is always allowed (build/stage only; no upload). Agents must
-default to local preview and **must not** invent approval.
+`--dry-run` is always allowed (build/stage only; no upload).
 
 Shared gate: [`scripts/require-firebase-deploy-approval.sh`](../scripts/require-firebase-deploy-approval.sh)
-— blocks only when `CURSOR_AGENT=1` or `GOTIGIN_AI_AGENT=1`.
+(`require_deploy_lock`).
 
 ------------------------------------------------------------------------
 
