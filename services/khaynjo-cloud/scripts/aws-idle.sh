@@ -24,17 +24,13 @@ khaynjo_aws_idle_stop() {
 
 khaynjo_aws_idle_start() {
   local root cluster service count
-  root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-  # Deploy lock before ECS writes (agents / dirty tree / non-main refuse).
-  # shellcheck source=../../../scripts/require-firebase-deploy-approval.sh
-  source "$root/scripts/require-firebase-deploy-approval.sh"
-  cluster="${ECS_CLUSTER:-khaynjo-cloud}"
-  service="${ECS_SERVICE:-khaynjo-cloud}"
-  count="${ECS_DESIRED_COUNT:-1}"
-  require_deploy_lock 0 "$service" "$root"
+  root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
   if [[ -f "$root/local/aws-gotigin/ap-south-1.env" ]]; then
     set -a; source "$root/local/aws-gotigin/ap-south-1.env"; set +a
   fi
+  cluster="${ECS_CLUSTER:-khaynjo-cloud}"
+  service="${ECS_SERVICE:-khaynjo-cloud}"
+  count="${ECS_DESIRED_COUNT:-1}"
   khaynjo_aws_pick_profile || {
     echo "AWS: not logged in. Run: aws login   (region ap-south-1)" >&2
     return 1

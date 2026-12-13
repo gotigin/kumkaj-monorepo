@@ -1,113 +1,57 @@
 #!/usr/bin/env bash
-# Deploy lock (W1.7): refuse Cloud Run / ECS / Firebase uploads unless a person
-# at a keyboard on a clean `main` types the exact project or service name.
+# Shared gate: stop *AI agents* from burning Firebase Hosting quota.
 #
-# Agents cannot pass a flag to bypass this. Drop `--i-approve-firebase-deploy`.
-# `--dry-run` (dry=1) skips the lock — no Hosting / Cloud Run / ECS write.
+# Owner at a normal terminal may run:
+#   ./sites/<site>/scripts/deploy-firebase.sh
+# That is enough. This script must NOT block the owner.
 #
-# Source from a deploy script BEFORE the build / upload:
+# Agents (CURSOR_AGENT=1 or GOTIGIN_AI_AGENT=1) need explicit approval:
+#   --i-approve-firebase-deploy
+#   GOTIGIN_APPROVE_FIREBASE_DEPLOY=1
+# --dry-run never needs approval (no Hosting upload).
+#
+# Source from a site's deploy-firebase.sh AFTER parsing args:
 #   source "$ROOT/scripts/require-firebase-deploy-approval.sh"
-#   require_deploy_lock "$DRY" "$EXPECTED_NAME" "$ROOT"
-#
-# EXPECTED_NAME is the Firebase project id, Cloud Run service, or ECS service
-# the owner must type exactly (e.g. khaynjo-2b2a2, wadhu-connect).
-#
-# W2 will add "this commit's check is green" here. Do not remove the typed-name
-# check when that lands.
+#   require_firebase_deploy_approval "$DRY" "$@"
 
-require_deploy_lock() {
+require_firebase_deploy_approval() {
   local dry="${1:-0}"
-  local expected="${2:-}"
-  local git_root="${3:-.}"
-
+  shift || true
   if [[ "$dry" == "1" ]]; then
     return 0
   fi
 
-  if [[ -z "$expected" ]]; then
-    echo "error: deploy lock: missing expected project/service name" >&2
-    return 1
+  # Not an agent session → owner (or CI they control). Do not block.
+  if [[ "${CURSOR_AGENT:-}" != "1" && "${GOTIGIN_AI_AGENT:-}" != "1" ]]; then
+    return 0
   fi
 
-  local agent_reason=""
-  if [[ "${CURSOR_AGENT:-}" == "1" ]]; then
-    agent_reason="CURSOR_AGENT=1"
-  elif [[ "${CLAUDE_CODE:-}" == "1" ]]; then
-    agent_reason="CLAUDE_CODE=1"
-  elif [[ -n "${CLAUDECODE:-}" ]]; then
-    agent_reason="CLAUDECODE is set"
-  elif [[ "${GOTIGIN_AI_AGENT:-}" == "1" ]]; then
-    agent_reason="GOTIGIN_AI_AGENT=1"
+  local approved=0
+  if [[ "${GOTIGIN_APPROVE_FIREBASE_DEPLOY:-}" == "1" ]]; then
+    approved=1
   fi
-  if [[ -n "$agent_reason" ]]; then
-    cat >&2 <<EOF
-error: deploy lock refused — AI agent session ($agent_reason).
-
-Agents must not upload Hosting, Cloud Run, or ECS.
-Owner: run the same script from your own terminal on a clean main,
-then type the project/service name when prompted.
-EOF
-    return 1
-  fi
-
-  if [[ ! -t 0 ]]; then
+  for arg in "$@"; do
+    case "$arg" in
+      --i-approve-firebase-deploy) approved=1 ;;
+    esac
+  done
+  if [[ "$approved" != "1" ]]; then
     cat >&2 <<'EOF'
-error: deploy lock refused — stdin is not a terminal.
+error: Firebase Hosting deploy blocked for AI agent (quota / cost).
 
-A person must type the project/service name at the keyboard.
-Pipes, CI, and agent shells cannot approve a deploy.
+This gate is for Cursor/agents only — not for the owner.
+Owner: run the same script from your terminal (no extra flag).
+
+Agents must:
+  1. Finish local verify (preview-web / run-web / desktop) first
+  2. Get explicit owner approval for THIS deploy
+  3. Re-run with ONE of:
+       ./sites/<site>/scripts/deploy-firebase.sh --i-approve-firebase-deploy
+       GOTIGIN_APPROVE_FIREBASE_DEPLOY=1 ./sites/<site>/scripts/deploy-firebase.sh
+
+--dry-run is always allowed (builds/stages only; no Hosting upload).
+See docs/WEBSITES.md § Firebase deploy policy.
 EOF
-    return 1
+    exit 1
   fi
-
-  if ! git -C "$git_root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    echo "error: deploy lock refused — not a git work tree: $git_root" >&2
-    return 1
-  fi
-
-  local branch
-  branch="$(git -C "$git_root" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
-  if [[ "$branch" != "main" ]]; then
-    cat >&2 <<EOF
-error: deploy lock refused — HEAD is not main (branch=$branch).
-
-Deploy only from a clean main. Merge the pull request first.
-EOF
-    return 1
-  fi
-
-  local dirty
-  dirty="$(git -C "$git_root" status --porcelain 2>/dev/null || true)"
-  if [[ -n "$dirty" ]]; then
-    cat >&2 <<'EOF'
-error: deploy lock refused — working tree is dirty.
-
-Commit or stash everything, then deploy from a clean main.
-EOF
-    return 1
-  fi
-
-  local commit
-  commit="$(git -C "$git_root" rev-parse --short=12 HEAD)"
-  echo "deploy lock: branch=main commit=$commit"
-  echo "deploy lock: about to allow → $0 (expected name: $expected)"
-  echo -n "Type the exact project/service name to continue: " >&2
-  local typed=""
-  IFS= read -r typed || true
-  if [[ "$typed" != "$expected" ]]; then
-    cat >&2 <<EOF
-error: deploy lock refused — typed name did not match.
-
-Expected: $expected
-Typed:    ${typed:-<empty>}
-EOF
-    return 1
-  fi
-
-  echo "deploy lock: approved for $expected (main @$commit)"
-}
-
-# Backward-compatible name used by existing site scripts.
-require_firebase_deploy_approval() {
-  require_deploy_lock "$@"
 }

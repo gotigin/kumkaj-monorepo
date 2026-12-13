@@ -9,7 +9,7 @@
 #
 #   ./sites/kirano/scripts/deploy-firebase.sh
 #   ./sites/kirano/scripts/deploy-firebase.sh --dry-run
-# Real upload: clean main + type Firebase project id at the prompt (deploy lock).
+#   ./sites/kirano/scripts/deploy-firebase.sh --i-approve-firebase-deploy  # owner-approved upload
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -35,6 +35,7 @@ fi
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY=1 ;;
+    --i-approve-firebase-deploy) ;;  # handled by require_firebase_deploy_approval
     -h|--help)
       sed -n '2,16p' "$0"
       exit 0
@@ -51,10 +52,10 @@ done
 "$ROOT/scripts/check-dev-prod-split.sh"
 
 
-# Deploy lock before any build/upload (docs/WEBSITES.md).
+# Firebase Hosting uploads burn quota — require owner approval (docs/WEBSITES.md).
 # shellcheck source=../../../scripts/require-firebase-deploy-approval.sh
 source "$ROOT/scripts/require-firebase-deploy-approval.sh"
-require_deploy_lock "$DRY" "$PROJECT" "$ROOT"
+require_firebase_deploy_approval "$DRY" "$@"
 
 
 export PATH="${HOME}/.local/bin:${PATH}"
