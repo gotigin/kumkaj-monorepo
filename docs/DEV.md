@@ -1640,9 +1640,13 @@ Unit coverage: `backup_and_restore`, `backup_restore_preserves_sale_on_reopen`,
 
 One device runs the server inside the app (Server Mode); other devices
 pair to it over the shop's Wi‑Fi (Client Mode). No internet, no cloud.
-**Any supported device can be either** — Windows, Linux or Android, in
-any mix. Never write a guide, test plan or default that assumes a specific
-platform as the server or client. What differs per platform (firewall,
+**Any supported device can be either** — Windows, Linux, Android, macOS,
+or iOS, in any mix. Never write a guide, test plan or default that
+assumes a specific platform as the server or client, and never drop
+macOS or iOS out of the product because a Mac is not in the room. We
+keep writing the Apple code (`./scripts/package-apple-scaffold.sh`).
+The on-device check and signed Apple packages wait until a Mac is here
+to build, sign, and test. What differs per platform (firewall,
 start-up, keep-awake, printing, backup copies) is the table in
 [`LAN_QUICK_START.md`](LAN_QUICK_START.md) §5 — keep it in step with the code.
 
@@ -2471,8 +2475,10 @@ the tour **at the end** of `smoke_peer_tour` / `smoke_peer_tabs`, because the
 baselines are named by step number.
 
 Honesty: does not replace Console / Partner Center human review, full OCR of
-every language, or a real-device GPU farm. Apple stays scaffold-only until
-Makepad iOS packaging is product-ready.
+every language, or a real-device GPU farm. macOS and iOS stay in the
+product. We keep writing that code. Signed packages and an on-device
+check wait until a Mac is here to build, sign, and test
+(`./scripts/package-apple-scaffold.sh`).
 
 ## Smoke tests
 
@@ -2588,7 +2594,7 @@ KUMKAJ_SITE_DIR=apps/khaynjo/web ./scripts/build-site.sh        # khaynjo.com �
 # AUR is a source package (khaynjo, not khaynjo-bin): tag v<pkgver>, PKGBUILD runs setup-makepad.sh + cargo. See apps/khaynjo/docs/PUBLISH_AUR.md.
 ./apps/khaynjo/scripts/msi.sh [prod|dev]
 ./apps/khaynjo/scripts/package-android.sh
-./scripts/package-apple-scaffold.sh apps/<app>   # iOS/macOS deferred until Mac host
+./scripts/package-apple-scaffold.sh apps/<app>   # iOS/macOS code now; signed packages when a Mac is here
 ```
 
 Desktop install/uninstall: see **Desktop install / uninstall** above.
@@ -2683,7 +2689,7 @@ TODAY money; Settings → **My PIN** works (Server or Client). Unlock as Owner �
 4. Clone full Makepad `main`, set `MAKEPAD_ROOT`, run `./apps/moklanjo/scripts/package-android.sh`
 5. Set `KUMKAJ_ANDROID_KEYSTORE` (+ `_PASS`) for step 4 — signed APK + AAB (Android § Release signing); create Play Console listing (title, screenshots from Stitch, privacy: local-only data)
 6. Sites: kumkaj.com, moklanjo.com and khaynjo.com are Makepad 2 apps under `sites/` ([`WEBSITES.md`](WEBSITES.md); wasm via each `sites/<site>/scripts/run-web.sh`). Until the Phase 3 crawl shell serves `/privacy` and `/terms`, the legal pages still come from the legacy static stubs (needs `zola` on PATH): `./apps/moklanjo/scripts/package-web.sh` → `dist/web/moklanjo/`; `KUMKAJ_SITE_DIR=web/kumkaj ./scripts/build-site.sh`; `KUMKAJ_SITE_DIR=apps/khaynjo/web ./scripts/build-site.sh`. Play listing privacy URL: **https://moklanjo.com/privacy**.
-7. iOS / macOS: scaffold only until Mac signing — `./scripts/package-apple-scaffold.sh apps/moklanjo`
+7. iOS / macOS: keep the Apple code — `./scripts/package-apple-scaffold.sh apps/moklanjo`. Signed packages and the on-device check wait until a Mac is here. Lack of that hardware is why the store listing is later, not a reason to leave Apple out.
 
 Platform ids: see **Platform naming** above (`com.moklanjo` / `com.moklanjo.debug`). Product site: moklanjo.com; brand: kumkaj.com.
 

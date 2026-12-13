@@ -53,7 +53,7 @@ wave's detail (findings, fix shapes, test verdicts).
 | Phase | What | State |
 |---|---|---|
 | 0 | Docs and rule say "several shops per install" | **Done** |
-| 1 | Several shops per install, all four apps; printers per shop | **Done**, seen working on a desktop screen in all four. Not yet on Android or Windows |
+| 1 | Several shops per install, all four apps; printers per shop | **Done**, seen working on a desktop screen in all four. The same check is still required on every supported platform: Windows, Linux, and Android on the machines we have; macOS and iOS when a Mac is here. Apple stays in the product and in the code |
 | 2 | Cloud per shop (Khaynjo's cloud first) | Server rules written, the review's defects 11–17 fixed with tests first, and the per-shop contract asked over HTTP on an isolated stack (88 checks); Khaynjo's own sync round passes against it (unpaid → mock purchase → push → pull, stock kept). The three sibling clouds are untouched |
 | 3b | Local SMS, all four apps | **Built**, seen working against the real SMS Gateway service with no SIM; the defects found afterwards (items 1–3) are fixed and seen again on screen (26 messages). Not yet with a real SIM |
 | 3a | WhatsApp through Wadhu Connect | **Not started** on the Kumkaj side. A real send is blocked until Wadhu ships per-client connections |
@@ -757,7 +757,7 @@ price, no rule for local versus cloud).
 ### Actions only the owner can take
 
 - Pair a real phone with a SIM, send one SMS, watch it arrive.
-- Try the builds on Android and on Windows; rebuild the `dist/` packages.
+- Try the builds on every supported platform we can run (Windows, Linux, and Android); rebuild the `dist/` packages. macOS and iOS are the same product: keep the Apple code; try those builds when a Mac is here.
 - Approve each deploy by name (AWS, Firebase Hosting, live billing) — none is
   made without it.
 - ~~Merge this branch into `main`.~~ Done 2026-12-07: PR #7 (merge commit 720d1203), at the owner's request. Self-approval is refused by GitHub, so it was merged without an independent review; the repo has no branch protection.
@@ -779,9 +779,12 @@ AWS or live billing unless the step says so.
      goes, once.
    - Watch for: a message sent twice, one that never leaves, the counter
      waiting for the phone.
-2. **Several shops on Android and on Windows** (each app): two shops, open
-   each, Remove one with its own Owner PIN, Owner wipe on the open one —
-   the other shop, its printers and its paired phone stay.
+2. **Several shops on every supported platform** (each app): two shops,
+   open each, Remove one with its own Owner PIN, Owner wipe on the open
+   one — the other shop, its printers and its paired phone stay. Run it
+   on Windows, Linux, and Android now (desktop, laptop, tablet, or
+   phone). macOS and iOS take the same check when a Mac is here; keep
+   writing that code until then.
 3. **Your own dev stack (`./khaynjo-dev`)** — first copy the dev database
    (`pg_dump` from the `khaynjo-cloud-db` container): at its next start the
    API applies the migrations this volume has not seen, up to 0010, which
@@ -823,7 +826,7 @@ the runs).**
   `verify` (59), `final` (52), `f3-probe` 40/40 ok. `cargo test -p
   khaynjo-site`: `27 passed; 3 failed` — the known locale failures (item 20).
   `real-api.mjs` not run.
-- **Not run this round:** Android and Windows builds, `dist/` packages,
+- **Not run this round:** packaged builds for Windows, Linux, and Android, `dist/` packages,
   clippy, real SIM, real Firebase or Paddle, any cloud deploy.
 
 2026-12-06, before the fixes listed above. Each app through

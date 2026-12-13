@@ -128,25 +128,37 @@ verified done.
 
 ## 3. Still needed — only the owner can do
 
-1. **Real-hardware run** (Windows counter + two Android tablets, the
-   Rajdhani setup): KHAYNJO.md §6 lunch-service and tablet acceptance. Watch
-   for: discovery on the real router (guest networks / AP isolation block
-   it — manual IP is the fallback), the firewall prompt on Win 10/11,
-   **Start with this computer** after a real power cut, sleep with the lid
-   closed, the KOT printer through Windows. Also run the **LAN realtime
-   checklist** below on the same AP.
+1. **Real-hardware run** on the devices the shop will use. Supported
+   platforms are Windows, Linux, Android, macOS, and iOS. Any of them
+   can be the Server or a Client (desktop, laptop, tablet, or phone),
+   in any mix. The run we can do now uses the machines we have:
+   Windows, Linux, and Android. macOS and iOS are the same product —
+   we keep writing that code. Their on-device check and signed packages
+   wait until a Mac is here to build, sign, and test. KHAYNJO.md §6
+   lunch-service and extra-device acceptance: before a release of the
+   platforms we can run, each of those has been the Server once, with
+   a Client of another platform. The same check on a Mac and on an
+   iPhone or iPad is part of the Apple release. Watch, for the
+   platforms in that mix, the notes in [`LAN_QUICK_START.md`](LAN_QUICK_START.md) §5:
+   discovery on the real router (guest networks / AP isolation block it —
+   manual IP is the fallback), the firewall prompt where the OS has one,
+   **Start with this computer** after a power cut on Windows and Linux,
+   sleep, and the kitchen printer on the Server. Also run the **LAN
+   realtime checklist** below on the same access point.
 2. **Install the built packages on clean machines.** Windows rebuilt on
    **2026-10-31** with the v5 fixes: `dist/Khaynjo-0.1.0.msi`,
    `dist/Moklanjo-0.1.0.msi`, folder packages under `dist/khaynjo-windows/`
    / `dist/moklanjo-windows/`. Rebuild Android APKs before the pilot
    (`apps/khaynjo/scripts/package-android.sh`, Moklanjo's likewise; they
-   patch the vendored Makepad, so run them on a settled tree). **Every device
-   in the shop must run the same build** — `LAN_PROTOCOL` is **2** (WS +
-   deltas); an older tablet is told to update. Not yet installed on a
-   clean machine of any supported platform.
+   patch the vendored Makepad, so run them on a settled tree). Rebuild the
+   Linux package the same way (`apps/<app>/scripts/package-linux.sh`).
+   **Every device in the shop must run the same build** — `LAN_PROTOCOL`
+   is **2** (WS + deltas); an older build is told to update. Not yet
+   installed on a clean machine of any supported platform.
 3. **Android release signing + Play listing** (Moklanjo and Khaynjo), web
-   deploy (kumkaj.com / khaynjo.com). iOS/macOS stay scaffold-only until a
-   Mac exists.
+   deploy (kumkaj.com / khaynjo.com). Keep coding iOS and macOS
+   (`./scripts/package-apple-scaffold.sh`). Signed Apple packages and
+   the on-device check wait until a Mac is here.
 
 ### LAN realtime pilot checklist (real shop AP)
 
@@ -155,17 +167,17 @@ Same build on Server + every Client. Wire shape: [`DEV.md`](DEV.md) § LAN
 
 **Setup**
 
-- [ ] Counter (Windows or Linux) **Serve** on; Settings → Allow firewall if asked
-- [ ] Two+ tablets on the **same SSID** as the counter (not guest / client-isolation VLAN)
-- [ ] Pair each tablet; sign in; header reaches **Live** (not stuck on Connecting)
+- [ ] One supported device in **Server Mode** (Windows, Linux, or Android with the machines we have; a Mac the same way once we have one); Settings → Allow firewall if that OS asks
+- [ ] Two or more other supported devices on the **same SSID** (not guest / client-isolation VLAN) — desktop, laptop, tablet, or phone, any mix
+- [ ] Pair each Client; sign in; header reaches **Live** (not stuck on Connecting)
 - [ ] If discovery fails: enter Server IP manually; still expect **Live** after pair
 
 **Instant books (Khaynjo)**
 
-- [ ] Tablet A on Floor, tablet B on Kitchen: Send KOT on A → B shows it without a full pull wait
+- [ ] Device A on Floor, device B on Kitchen: Send KOT on A → B shows it without a full pull wait
 - [ ] Advance / ready on Kitchen → Floor / Order refresh; no multi-second blank
-- [ ] Third tablet (if any) stays Live and matches the same order state
-- [ ] Kill Wi‑Fi on one tablet → Offline · N waiting (if queued) / last update time; restore → Live + catch-up, no money double
+- [ ] A third device (if any) stays Live and matches the same order state
+- [ ] Turn off Wi‑Fi on one Client → Offline · N waiting (if queued) / last update time; restore → Live + catch-up, no money double
 
 **Instant books (Moklanjo)**
 
@@ -177,9 +189,9 @@ Owner-facing Moklanjo sheet (same bullets + rider / firewall): [`apps/moklanjo/d
 **AP / sleep / mixed path**
 
 - [ ] Flip AP “client isolation” on briefly: Clients go Offline; off again → Live (or manual IP still works)
-- [ ] Phone sleep / screen off 2–5 min → wake → Live within a few seconds (ping/pong, not only next `/sync`)
+- [ ] Sleep one Client for 2–5 min (lid closed, screen off, or phone sleep) → wake → Live within a few seconds (ping/pong, not only next `/sync`)
 - [ ] Force WS failure (block upgrade if you can, or use a build that falls back): `/wait` + `/sync` still move books; header may omit Live
-- [ ] Mixed protocol: one old APK vs new Server → **Update the app**, queue kept
+- [ ] Mixed protocol: one older build on any supported platform vs the new Server → **Update the app**, queue kept
 - [ ] Lunch-length soak: no header flap Live↔Offline on a quiet floor; no UI freeze on sync
 
 **Pass** = Live under load, gap recovery via one `/sync`, sole-writer money safe, no silent dupes.
@@ -198,8 +210,8 @@ Owner-facing Moklanjo sheet (same bullets + rider / firewall): [`apps/moklanjo/d
 
 | Item | Why |
 |---|---|
-| Real-hardware pilot | Windows counter + tablets on the shop LAN (§3) |
-| Clean-machine install of built MSI/APK | Confirm Start Menu, firewall, Quick start |
+| Real-hardware pilot | Any mix of the machines we have (Windows, Linux, Android) on the shop LAN (§3). Each of those as Server once before that release. macOS and iOS are the same product: keep the code; run this check when a Mac is here |
+| Clean-machine install of the built packages | Windows MSI, Linux package, and Android APK. Confirm launcher, firewall, Quick start |
 | Android release signing + Play / web listing | Distribution |
 
 **Deliberately not done (decisions, not gaps)**
