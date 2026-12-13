@@ -46,19 +46,24 @@ check_dev_billing_default() {
     echo "FAIL: $f must set DEV_BILLING=mock" >&2
     return 1
   fi
-  # Any real assignment DEV_BILLING=paddle must sit in the paddle) arm only.
-  # Comments mentioning paddle are ignored.
-  if awk '
-    /^[[:space:]]*#/ { next }
-    /paddle\)/ { in_paddle=1; next }
-    /^[[:space:]]*[a-z_|'-]+\)/ && !/paddle\)/ { in_paddle=0 }
-    /DEV_BILLING=paddle/ && !in_paddle { bad=1 }
-    END { exit bad ? 1 : 0 }
-  ' "$f"; then
-    return 0
-  fi
-  echo "FAIL: $f default path must not set DEV_BILLING=paddle" >&2
-  return 1
+  # Every DEV_BILLING=paddle assignment must appear after a paddle) case arm
+  # with no other case arm label in between.
+  local in_paddle=0 line
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    [[ "$line" =~ ^[[:space:]]*# ]] && continue
+    if [[ "$line" =~ paddle\) ]]; then
+      in_paddle=1
+      continue
+    fi
+    if [[ "$line" =~ ^[[:space:]]*[a-zA-Z0-9_|-]+\) ]] && [[ ! "$line" =~ paddle\) ]]; then
+      in_paddle=0
+    fi
+    if [[ "$line" =~ DEV_BILLING=paddle ]] && [[ "$in_paddle" -eq 0 ]]; then
+      echo "FAIL: $f default path must not set DEV_BILLING=paddle" >&2
+      return 1
+    fi
+  done <"$f"
+  return 0
 }
 
 check_no_live_ecs_in_dev() {
@@ -77,8 +82,8 @@ check_app_version() {
   local cargo="$ROOT/apps/khaynjo/Cargo.toml"
   local readme="$ROOT/apps/khaynjo/README.md"
   local ver name
-  ver="$(awk -F\" '/^version = /{print $2; exit}' "$cargo")"
-  name="$(awk -F\" '/^version_name = /{print $2; exit}' "$cargo")"
+  ver="$(sed -n 's/^version = "\([^"]*\)"/\1/p' "$cargo" | head -1)"
+  name="$(sed -n 's/^version_name = "\([^"]*\)"/\1/p' "$cargo" | head -1)"
   if [[ -z "$ver" || "$ver" != "$name" ]]; then
     echo "FAIL: Cargo version ($ver) must equal version_name ($name)" >&2
     return 1
@@ -115,7 +120,7 @@ check_schema_doc() {
 check_mail_smoke_offer() {
   local f="$ROOT/services/khaynjo-cloud/scripts/local-mail-smoke.sh"
   if grep -qE 'plan_id":"steady"|"steady"' "$f"; then
-    echo "FAIL: $f still posts plan_id steady; use live_cloud or support_only (pricing.rs is_self_serve_offer)" >&2
+    echo "FAIL: $f still posts plan_id steady; use live_cloud or support_only" >&2
     return 1
   fi
   if ! grep -qE 'live_cloud|support_only' "$f"; then
