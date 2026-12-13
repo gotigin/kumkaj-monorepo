@@ -1,0 +1,46 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: kumkaj-check
+
+      - name: Cache Makepad vendor
+        uses: actions/cache@v4
+        with:
+          path: vendor/makepad
+          key: makepad-${{ hashFiles('patches/makepad/**', 'scripts/setup-makepad.sh') }}
+
+      - name: Native deps for Makepad / tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libssl-dev pkg-config \
+            libasound2-dev libx11-dev libxcursor-dev libxrandr-dev \
+            libxi-dev libgl1-mesa-dev libpango1.0-dev
+
+      - name: Setup Makepad vendor
+        run: ./scripts/setup-makepad.sh
+
+      - name: Run check
+        run: ./scripts/check.sh

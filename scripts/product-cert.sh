@@ -631,9 +631,10 @@ android_skip() {
     fail_tier "$app" android "required: $reason"
     return 1
   fi
-  if [[ "${want_store:-0}" -eq 1 && "${CERT_ALLOW_ANDROID_SKIP:-0}" != "1" ]]; then
+  # Release/store gate never honours CERT_ALLOW_ANDROID_SKIP (W2.7).
+  if [[ "${want_store:-0}" -eq 1 ]]; then
     fail_tier "$app" android \
-      "store tier needs device launch smoke ($reason). Plug a device or set CERT_ALLOW_ANDROID_SKIP=1"
+      "store tier needs device launch smoke ($reason). Plug a device; CERT_ALLOW_ANDROID_SKIP is ignored."
     return 1
   fi
   return 0
@@ -878,7 +879,12 @@ run_store() {
       fi
     fi
     # Refuse store green if UI tier did not pass this run (launch+sidebar).
-    if [[ ! -f "$OUT/ui.PASS" ]] && [[ ! -f "$OUT/ui/SKIP" ]]; then
+    # ui/SKIP is a FAIL at store tier (W2.7) — never a soft pass.
+    if [[ -f "$OUT/ui/SKIP" ]]; then
+      echo "FAIL: UI tier was skipped — refuse Play-ready claim" >&2
+      exit 1
+    fi
+    if [[ ! -f "$OUT/ui.PASS" ]]; then
       echo "FAIL: UI tier not green — refuse Play-ready claim" >&2
       exit 1
     fi

@@ -7,7 +7,7 @@
 #
 #   ./sites/khaynjo/scripts/deploy-firebase.sh
 #   ./sites/khaynjo/scripts/deploy-firebase.sh --dry-run
-#   ./sites/khaynjo/scripts/deploy-firebase.sh --i-approve-firebase-deploy  # owner-approved upload
+# Real upload: clean main + type Firebase project id at the prompt (deploy lock).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -33,7 +33,6 @@ fi
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY=1 ;;
-    --i-approve-firebase-deploy) ;;  # handled by require_firebase_deploy_approval
     -h|--help)
       sed -n '2,12p' "$0"
       exit 0
@@ -50,10 +49,10 @@ done
 "$ROOT/scripts/check-dev-prod-split.sh"
 
 
-# Firebase Hosting uploads burn quota — require owner approval (docs/WEBSITES.md).
+# Deploy lock before any build/upload (docs/WEBSITES.md).
 # shellcheck source=../../../scripts/require-firebase-deploy-approval.sh
 source "$ROOT/scripts/require-firebase-deploy-approval.sh"
-require_firebase_deploy_approval "$DRY" "$@"
+require_deploy_lock "$DRY" "$PROJECT" "$ROOT"
 
 
 export PATH="${HOME}/.local/bin:${PATH}"

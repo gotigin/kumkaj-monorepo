@@ -1,3 +1,5 @@
+> Open items moved to local `Internal/STATUS.md` on 2026-12-13. This file is history. G7 messaging is **not** a release-1 gate (A3 / D14).
+
 # Kumkaj — what is pending for every product to be production ready
 
 Written **2026-12-07**, after the multi-server messaging wave landed on `main`

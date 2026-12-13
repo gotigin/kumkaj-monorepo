@@ -40,7 +40,7 @@ cargo khaynjo-windows-dev              # Windows dev package → dist/khaynjo-wi
 ./apps/khaynjo/scripts/uninstall-android-dev.sh  # adb uninstall (…-prod.sh for com.khaynjo)
 ```
 
-**Production version** is Cargo `version` / Android `version_name` (**1.0.0**) — one number for Play, Windows Store, and AUR. Release index: [`docs/RELEASE_1_0_0.md`](docs/RELEASE_1_0_0.md). Publish guides: [`docs/PUBLISH_PLAY_STORE.md`](docs/PUBLISH_PLAY_STORE.md), [`docs/PUBLISH_WINDOWS_STORE.md`](docs/PUBLISH_WINDOWS_STORE.md), [`docs/PUBLISH_AUR.md`](docs/PUBLISH_AUR.md). Local Arch install: [`docs/AUR_LINUX.md`](docs/AUR_LINUX.md).
+**Production version** is Cargo `version` / Android `version_name` (**1.0.10**) — one number for Play, Windows Store, and AUR. Release index: [`docs/RELEASE_1_0_0.md`](docs/RELEASE_1_0_0.md). Publish guides: [`docs/PUBLISH_PLAY_STORE.md`](docs/PUBLISH_PLAY_STORE.md), [`docs/PUBLISH_WINDOWS_STORE.md`](docs/PUBLISH_WINDOWS_STORE.md), [`docs/PUBLISH_AUR.md`](docs/PUBLISH_AUR.md). Local Arch install: [`docs/AUR_LINUX.md`](docs/AUR_LINUX.md).
 
 Tooling mirrors Moklanjo's naming (`moklanjo-dev` → `khaynjo-dev`,
 `moklanjo-android-dev` → `khaynjo-android-dev`, `moklanjo-windows-dev`

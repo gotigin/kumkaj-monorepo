@@ -1,3 +1,5 @@
+> Open items moved to local `Internal/STATUS.md` on 2026-12-13. This file is history. G7 messaging is **not** a release-1 gate (A3 / D14).
+
 # Multi-server + messaging wave — tracker
 
 Owner plan of 2026-12-05 ("1B / 2C"), for all four apps — Khaynjo, Moklanjo,

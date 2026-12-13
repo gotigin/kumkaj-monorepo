@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "bash -lc 'cmd=\"$1\"; ./scripts/agent-guard.sh refuse-shell \"$cmd\"'"
+      }
+    ]
+  }
+}

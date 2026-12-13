@@ -92,7 +92,8 @@ A device that dies takes on-device backups with it.
 
 | Version | Meaning |
 |--------:|---------|
-| **1** | First public Khaynjo books shape (restaurant / KOT / tables / books spine), shipped with product **1.0.0**. |
+| **2** | Current books schema (`SCHEMA_VERSION` in `store.rs`). Includes cloud `sync_inbox` from `migrate_1_to_2`. |
+| 1 | First public Khaynjo books shape (restaurant / KOT / tables / books spine), shipped with product **1.0.0**. |
 
 Release index: [`RELEASE_1_0_0.md`](RELEASE_1_0_0.md). Publish: [`PUBLISH_PLAY_STORE.md`](PUBLISH_PLAY_STORE.md), [`PUBLISH_WINDOWS_STORE.md`](PUBLISH_WINDOWS_STORE.md), [`PUBLISH_AUR.md`](PUBLISH_AUR.md).
 

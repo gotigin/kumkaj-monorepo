@@ -1,0 +1,6 @@
+---
+description: AGENTS.md is the top agent contract
+alwaysApply: true
+---
+
+Follow `AGENTS.md`. If another rule disagrees with it, `AGENTS.md` wins.

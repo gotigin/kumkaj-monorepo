@@ -62,11 +62,11 @@ UID_SMOKE="mail-smoke-$(date +%s)-$$"
 AUTH=(-H "Authorization: Bearer dev:${UID_SMOKE}:${TO}" -H 'Content-Type: application/json')
 
 curl -sf "${AUTH[@]}" "http://127.0.0.1:${PORT}/v1/me" >/dev/null
-CID=$(curl -sf "${AUTH[@]}" -d '{"plan_id":"steady","provider":"mock"}' \
+CID=$(curl -sf "${AUTH[@]}" -d '{"plan_id":"live_cloud","provider":"mock"}' \
   "http://127.0.0.1:${PORT}/v1/billing/checkout" | jq -r .checkout_id)
 DONE=$(curl -sf "${AUTH[@]}" -d "{\"checkout_id\":\"${CID}\"}" \
   "http://127.0.0.1:${PORT}/v1/billing/sandbox/complete")
-echo "$DONE" | jq -e '.ok or .plan_id=="steady" or .plan_id' >/dev/null && echo "activated $DONE"
+echo "$DONE" | jq -e '.ok or .plan_id=="live_cloud" or .plan_id' >/dev/null && echo "activated $DONE"
 
 echo "--- mail log lines ---"
 grep -E 'plan confirmation|SMTP|SES|MAIL_|sent plan' "$LOG" || true
